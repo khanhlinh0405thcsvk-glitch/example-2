@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+    }
+    form {
+      border: 1px solid #444;
+      padding: 16px;
+      max-width: 380px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      margin-bottom: 4px;
+    }
+    input[type="text"], select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+    }
+    button {
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 14px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <h1>Activity registration</h1>
+
+  <form id="regForm">
+    <div class="field">
+      <label for="fullName">Full name</label>
+      <input type="text" id="fullName" name="fullName">
+    </div>
+
+    <div class="field">
+      <label for="activity">Activity</label>
+      <select id="activity" name="activity">
+        <option value="Drawing">Drawing</option>
+        <option value="Origami">Origami</option>
+        <option value="Poster Design">Poster Design</option>
+      </select>
+    </div>
+
+    <button type="button" onclick="registerActivity()">Register</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    function registerActivity() {
+      const nameInput = document.getElementById("fullName");
+      const activitySelect = document.getElementById("activity");
+      const resultEl = document.getElementById("result");
+
+      const name = nameInput.value.trim();
+      const activity = activitySelect.value;
+
+      if (name === "") {
+        resultEl.textContent = "Please enter your name.";
+        return;
+      }
+
+      resultEl.textContent = `Full name: ${name} | Activity: ${activity}`;
+    }
+  </script>
+</body>
+</html>
